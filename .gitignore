@@ -42,3 +42,6 @@ next-env.d.ts
 
 # banco de dados local (SQLite)
 /data
+
+# backups locais do SQLite
+/backups

@@ -5,7 +5,6 @@ import { hashPassword } from "@/lib/password";
 import { addDaysISO, todayISO } from "@/lib/date";
 
 declare global {
-  // eslint-disable-next-line no-var
   var __fitControlDb: DatabaseSync | undefined;
 }
 
@@ -324,7 +323,7 @@ function seed(db: DatabaseSync) {
     studentIds.push(studentId);
 
     const idsInOrder: number[] = [];
-    person.enrollments.forEach((enrollment, order) => {
+    person.enrollments.forEach((enrollment) => {
       const start = addDaysISO(today, enrollment.start);
       const end = addDaysISO(today, enrollment.end);
       const cancelled = enrollment.cancelled !== undefined;
@@ -463,3 +462,4 @@ export function getDb() {
   globalThis.__fitControlDb = database;
   return database;
 }
+

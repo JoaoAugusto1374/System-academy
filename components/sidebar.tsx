@@ -7,11 +7,13 @@ import {
   CalendarCheck,
   ClipboardList,
   LayoutDashboard,
+  LogOut,
   ShieldCheck,
   UserRound,
   Users,
   Wallet,
 } from "lucide-react";
+import { logoutAction } from "@/lib/actions";
 import { Logo } from "@/components/logo";
 import { cn } from "@/lib/cn";
 import type { Role, SessionUser } from "@/lib/types";
@@ -128,11 +130,22 @@ export function Sidebar({ user }: { user: SessionUser }) {
       </aside>
 
       <div className="no-print sticky top-0 z-40 border-b border-line bg-canvas/90 px-4 pt-3 pb-2 backdrop-blur lg:hidden">
-        <div className="mb-2 flex items-center justify-between">
+        <div className="mb-2 flex items-center justify-between gap-2">
           <Logo compact />
-          <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-muted shadow-sm">
-            {user.name.split(" ")[0]}
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-muted shadow-sm">
+              {user.name.split(" ")[0]}
+            </span>
+            <form action={logoutAction}>
+              <button
+                type="submit"
+                aria-label="Sair"
+                className="grid size-7 place-items-center rounded-full bg-white text-muted shadow-sm"
+              >
+                <LogOut className="size-3.5" />
+              </button>
+            </form>
+          </div>
         </div>
         <nav className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto pb-1">
           {items.map((item) => {

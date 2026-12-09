@@ -13,18 +13,25 @@ export function Topbar({
 }) {
   return (
     <header className="no-print sticky top-0 z-30 hidden items-center justify-between gap-6 border-b border-line/80 bg-canvas/85 px-8 py-4 backdrop-blur lg:flex">
-      <form action="/alunos" className="relative w-full max-w-[380px]">
-        <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#98a2b3]" />
-        <input
-          type="search"
-          name="q"
-          placeholder="Pesquisar aluno, matrícula ou plano..."
-          className="h-10 w-full rounded-xl border border-line bg-white pr-16 pl-10 text-sm outline-none transition placeholder:text-[#9aa6bf] focus:border-primary focus:ring-4 focus:ring-primary/10"
-        />
-        <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded-md border border-line px-1.5 py-0.5 text-[10px] font-medium text-[#98a2b3]">
-          ⌘K
+      {role === "student" ? (
+        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[11px] font-semibold text-muted">
+          <span className="size-1.5 rounded-full bg-primary" />
+          Área do aluno · dados pessoais
         </span>
-      </form>
+      ) : (
+        <form action="/alunos" className="relative w-full max-w-[380px]">
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#98a2b3]" />
+          <input
+            type="search"
+            name="q"
+            placeholder="Pesquisar aluno, matrícula ou plano..."
+            className="h-10 w-full rounded-xl border border-line bg-white pr-16 pl-10 text-sm outline-none transition placeholder:text-[#9aa6bf] focus:border-primary focus:ring-4 focus:ring-primary/10"
+          />
+          <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded-md border border-line px-1.5 py-0.5 text-[10px] font-medium text-[#98a2b3]">
+            ⌘K
+          </span>
+        </form>
+      )}
 
       <div className="flex items-center gap-3">
         <button
