@@ -1,116 +1,84 @@
-# FitControl — Sistema de Gestão de Academia
+# FitControl — Sistema de gestão de academia de bairro
 
-Protótipo acadêmico desenvolvido para a disciplina de Engenharia de Software do
-IFCE Campus Tauá, com base na elicitação de requisitos e no mockup fornecidos.
-Interface em português, responsiva e com controle de acesso por perfil.
+O FitControl é o MVP desenvolvido para o Trabalho da N1 de **Análise e Projeto de Sistemas**. A aplicação reúne cadastros de alunos, planos, matrículas e registros de presença. O fluxo principal começa na preparação de um plano e termina no primeiro check-in do aluno.
 
-## Stack
+| Informação | Dados |
+| --- | --- |
+| Instituição | Instituto Federal de Educação, Ciência e Tecnologia do Ceará — IFCE Campus Tauá |
+| Curso | Tecnologia em Análise e Desenvolvimento de Sistemas |
+| Disciplina | Análise e Projeto de Sistemas |
+| Professor | Júlio Martins |
+| Autores | Alice Maria de Lima Melo e João Augusto Pereira França |
+| Ano | 2026 |
 
-- **Next.js 16** (App Router, Server Actions, Turbopack)
-- **React 19** + **TypeScript**
-- **Tailwind CSS 4**
-- **SQLite** via `node:sqlite` (persistência local, sem serviços externos)
-- **lucide-react** (ícones)
-- Autenticação com cookie HttpOnly assinado (HMAC) e senhas com `scrypt`
+## Como executar localmente
 
-## Como executar
-
-Requisito: **Node.js 24** (ou 22.5+, necessário para o módulo `node:sqlite`).
+Para clonar o projeto, você precisa do Git. Para executar a aplicação, use o **Node.js 24**, a versão usada na validação do MVP, com o npm.
 
 ```bash
+git clone https://github.com/JoaoAugusto1374/System-academy.git
+cd System-academy
 npm install
 npm run dev
 ```
 
-Acesse http://localhost:3000. O banco `data/fitcontrol.db` é criado e populado
-automaticamente no primeiro acesso.
+Se você já tem o repositório no computador, abra no terminal a pasta que contém o arquivo `package.json` e comece pelo comando `npm install`.
 
-> Para a apresentação, se quiser regenerar dados de demonstração relativos à data
-> atual (matrículas vencendo, check-ins de hoje e gráfico semanal), execute
-> `npm run db:reset` e reinicie a aplicação.
+Mantenha o terminal aberto e acesse [http://localhost:3000](http://localhost:3000). Se o terminal mostrar outra porta na linha `Local`, use o endereço indicado. No primeiro acesso que usa o banco, a aplicação cria o arquivo `data/fitcontrol.db` e carrega dados fictícios de demonstração. O SQLite é executado localmente por meio de `node:sqlite`.
 
-## Acessos de demonstração
+### Acessos de demonstração
 
-| Perfil          | E-mail                    | Senha         |
-| --------------- | ------------------------- | ------------- |
-| Administrador   | `admin@fitcontrol.com`    | `admin123`    |
-| Recepcionista   | `recepcao@fitcontrol.com` | `recepcao123` |
-| Instrutor       | `instrutor@fitcontrol.com`| `instrutor123`|
-| Aluno           | `aluno@fitcontrol.com`    | `aluno123`    |
+A tela de login permite entrar pelos botões de demonstração ou pelo formulário de e-mail e senha.
 
-A tela de login também permite entrar com um clique em cada perfil.
+| Perfil | E-mail | Senha |
+| --- | --- | --- |
+| Administrador | `admin@fitcontrol.com` | `admin123` |
+| Recepcionista | `recepcao@fitcontrol.com` | `recepcao123` |
+| Instrutor | `instrutor@fitcontrol.com` | `instrutor123` |
+| Aluno | `aluno@fitcontrol.com` | `aluno123` |
 
-## Funcionalidades
 
-- **Autenticação e permissões** (RF01, RF11, RNF02): sessão assinada, perfis
-  Administrador, Recepcionista, Instrutor e Aluno; rotas e ações protegidas no
-  servidor.
-- **Alunos** (RF02): cadastro, edição, consulta, busca por nome/CPF/telefone,
-  ativação/desativação e perfil individual com histórico.
-- **Planos** (RF03): cadastro e edição de valor/duração, ativação e indicação de
-  “Mais procurado”/“Melhor valor”.
-- **Matrículas** (RF04, RF05): criação vinculada a aluno e plano, renovação com
-  novo período de vigência (RN03), cancelamento e histórico preservado.
-- **Frequência** (RF06, RF07, RN04): check-in com data/horário automáticos,
-  bloqueio de duplicidade no mesmo dia e consulta por período/aluno.
-- **Área do aluno** (RF08, RN05): plano, situação da matrícula, dias restantes e
-  histórico de frequência apenas do próprio aluno.
-- **Relatórios** (RF10): indicadores de alunos/matrículas, distribuição por
-  plano, frequência por aluno, impressão e exportação CSV.
-- **Usuários** (RF11): criação de contas, troca de perfil, vínculo com aluno,
-  ativação/desativação e redefinição de senha.
-- **Interface** (RNF01): layout responsivo em português inspirado no mockup,
-  com sidebar, dashboard, cartões e gráfico semanal.
-- **LGPD** (RNF04): acesso restrito por perfil; o aluno consulta somente os
-  próprios dados.
-- **Persistência** (RNF03): SQLite em `data/fitcontrol.db`, com datas de
-  presença consistentes (RNF05).
+## Funcionalidades da versão atual
 
-## Regras de negócio atendidas
+| Área | Funcionalidades |
+| --- | --- |
+| Acesso e permissões | Login, sessão e acesso a telas e ações de acordo com o perfil. |
+| Alunos | Cadastro, edição, busca por nome, CPF ou telefone e consulta ao histórico. |
+| Planos | Consulta de nome, duração e valor. Cadastro, edição, ativação e desativação pelo administrador. |
+| Matrículas | Criação vinculada a aluno e plano, renovação com registro no histórico e cancelamento. |
+| Frequência | Registro de data e horário, consulta por período e bloqueio de mais de uma presença do mesmo aluno no mesmo dia. |
+| Consultas por perfil | O instrutor consulta os alunos e a frequência. Na Minha Área, o aluno consulta o plano, a matrícula e as presenças do próprio cadastro. |
+| Administração | Gestão de usuários, perfis e senhas. Relatórios com distribuição pela matrícula mais recente e frequência por período, com impressão e exportação CSV da frequência. |
 
-- **RN01** — Cada matrícula pertence a um único aluno e a um plano.
-- **RN02** — Matrícula com início, término e situação (ativa, vencida ou
-  cancelada). A situação é calculada pela data de término.
-- **RN03** — Renovação exige a definição de um novo período de vigência.
-- **RN04** — No máximo uma presença por aluno por dia (restrição `UNIQUE` no
-  banco, além da validação na ação).
-- **RN05** — O aluno visualiza apenas os próprios dados.
+### Regras de negócio e testes
 
-## Scripts
+Cada matrícula pertence a um aluno e a um plano. O término da vigência é calculado contando a data de início como o primeiro dia do plano. A renovação cria um novo registro de matrícula e preserva o anterior. Cada aluno com cadastro ativo pode ter uma única presença por dia, com unicidade garantida no SQLite.
 
-```bash
-npm run dev       # desenvolvimento (http://localhost:3000)
-npm run build     # build de produção
-npm run start     # inicia o build de produção
-npm run lint      # ESLint
-npm run db:backup # backup consistente do SQLite em backups/
-npm run db:reset  # remove o banco local e recria o seed no próximo start
-```
+Na validação local da N1, o fluxo de cadastro do plano e do aluno, matrícula e presença foi concluído. O teste de duplicidade também foi aprovado. A segunda tentativa no mesmo dia foi bloqueada e o horário original permaneceu no banco.
 
-## Estrutura
+## Tecnologias e organização do código
 
-```
-app/
-  login/                 tela de login e ação de autenticação
-  (app)/                 rotas protegidas (dashboard, alunos, matrículas,
-                         frequência, planos, relatórios, usuários, minha área)
-  (app)/relatorios/csv/  exportação CSV (somente administrador)
-components/              shell (sidebar/topbar), UI e gráfico semanal
-lib/
-  db.ts                  conexão SQLite, schema e seed
-  data.ts                consultas
-  actions.ts             Server Actions (CRUD, check-in, permissões)
-  session.ts             sessão, hash e guardas de perfil
-scripts/                 backup e reset do banco
-```
+A interface usa **React 19**, **TypeScript** e **Tailwind CSS 4**. O **Next.js 16** organiza as páginas e executa as Server Actions no servidor. O **Node.js** acessa o **SQLite** por meio de `node:sqlite`. Os scripts de manutenção do banco são escritos em JavaScript.
 
-## Observações
+| Caminho | Responsabilidade |
+| --- | --- |
+| `app/` | Páginas de login, painel, alunos, planos, matrículas, frequência, relatórios, usuários e Minha Área. |
+| `components/` | Componentes da interface, como menu, cartões e gráficos. |
+| `lib/actions.ts` | Ações de formulário e validações no servidor. |
+| `lib/data.ts` e `lib/db.ts` | Consultas, esquema do banco e dados iniciais. |
+| `lib/session.ts` e `lib/password.ts` | Sessão, verificação de perfil e armazenamento de senhas com hash. |
+| `scripts/` | Comandos de backup e reset do banco local. |
 
-- Projeto simplificado para apresentação: não há exclusão física de registros;
-  alunos, planos e usuários são ativados/desativados para preservar o histórico.
-- O seed cria 18 alunos, 3 planos, matrículas com diferentes situações,
-  usuários de cada perfil e frequência dos últimos 30 dias.
-- `SESSION_SECRET` pode ser definido no ambiente para assinar a sessão; há um
-  valor padrão apenas para demonstração.
-- Backup local em `backups/` (não versionado). Em produção, recomenda-se banco
-  gerenciado, HTTPS, política de retenção/LGPD e testes automatizados.
+## Comandos úteis
+
+| Comando | Uso |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento. |
+| `npm run build` | Gera a versão de produção. |
+| `npm run start` | Inicia a aplicação após o build. |
+| `npm run lint` | Executa as verificações do ESLint. |
+| `npm run db:backup` | Cria uma cópia do banco SQLite local na pasta `backups/`. |
+| `npm run db:reset` | Apaga o banco local. Os dados fictícios são recriados no próximo acesso que usa o banco. |
+
+**Antes de usar o reset**, pare o servidor. Se quiser preservar os cadastros feitos durante os testes, faça o backup primeiro. O reset apaga os registros da base local.
+
